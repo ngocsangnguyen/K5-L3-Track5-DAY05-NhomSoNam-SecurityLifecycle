@@ -47,10 +47,10 @@ Người không có tên trong một hàng phụ trách soát chéo kết quả 
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @ten-github
+### @ngocsangnguyen
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Phụ trách phân loại 20 trường trong `ngay-05/phan-loai-truong.csv`, đối chiếu owner với RACI Ngày 2 và catalog Ngày 3, ghép hai mục này vào Charter. Xây dựng tám bộ nhận diện trong `ngay-05/nhan-dien.json`, kiểm trên tập dev và ghi kết quả trước/sau vào Chặng 1 của `ngay-05/lab-5.md`.
+- Điều học được: Lớp bảo mật nội bộ và loại dữ liệu cá nhân theo pháp luật là hai quyết định cần ghi căn cứ riêng. Khi đo bộ nhận diện, F1 cao trên tập dev chỉ cho biết kết quả trên các mẫu đã gắn nhãn; vẫn phải xem báo nhầm, bỏ sót và rà bản đã che trước khi chia sẻ.
 
 
 ### @daothithuphuong-1801
