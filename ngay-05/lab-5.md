@@ -36,18 +36,18 @@ Kết quả chạy `python scripts/quet_pii.py --tap kiem --che` (khóa đặt q
 
 | Yêu cầu | Kết quả máy in | Nhóm có đồng ý không | Nếu không, nhóm sửa gì trong ma trận |
 |---|---|---|---|
-| Y01 | … | … | … |
-| Y02 | … | … | … |
-| Y03 | … | … | … |
-| Y04 | … | … | … |
-| Y05 | … | … | … |
-| Y06 | … | … | … |
-| Y07 | … | … | … |
-| Y08 | … | … | … |
-| Y09 | … | … | … |
-| Y10 | … | … | … |
+| Y01 | CẤP · ho_ten **CHE**, so_dien_thoai **CHE** (theo ma trận) | Đồng ý, vì hệ thống tổng đài có nút gọi tự quay số, nên tổng đài viên chỉ cần thông tin đã che để xác nhận với khách hàng, không cần xem toàn bộ dữ liệu cá nhân. Điều kiện co_ticket;trong_ca giúp đảm bảo chỉ truy cập khi có yêu cầu xử lý hợp lệ và đang trong ca làm việc. | Không sửa |
+| Y02 | TỪ CHỐI · so_cccd **KHONG**: mục đích 'goi_lai_khach' không nằm trong danh sách cho phép | Đồng ý từ chối, vì Lan chỉ cần gọi lại cho hành khách, không cần xem số CCCD của tài xế. Việc từ chối giúp đảm bảo nguyên tắc đặc quyền tối thiểu và truy cập dữ liệu đúng mục đích. | Không sửa |
+| Y03 | CẤP MỘT PHẦN · diem_don_vi_do_kinh_do **KHONG**: mục đích 'huan_luyen_mo_hinh_gia' không nằm trong danh sách cho phép · gia_cuoc_vnd **TONG_HOP** (theo ma trận) | Đồng ý, vì Khoa chỉ cần dữ liệu tổng hợp theo khu vực và khung giờ để huấn luyện mô hình định giá, không cần tọa độ GPS chính xác hay giá cước của từng chuyến. Việc từ chối GPS và chỉ cấp giá cước ở mức TONG_HOP đảm bảo nguyên tắc đặc quyền tối thiểu. Ma trận chỉ cho một mức quyền mỗi ô, nên nhóm giới hạn ô HAN_CHE theo mục đích noi_bang_theo_khach thay vì cấp dư TOKEN cho Y03. Nếu cần dữ liệu vị trí, nhóm đề xuất tạo bảng tổng hợp theo khu vực và khung giờ (lớp NOI_BO) thay vì để Khoa truy cập GPS gốc. | Không sửa |
+| Y04 | CẤP · so_dien_thoai **TOKEN**, lich_su_chuyen **TOKEN** (theo ma trận) | Đồng ý, vì mức TOKEN cho phép Khoa nối lịch sử chuyến đi theo từng khách thông qua mã thay thế mà không cần biết số điện thoại thật hay danh tính khách hàng. Mức TONG_HOP không thể nối dữ liệu theo từng khách, còn DAY_DU cấp nhiều quyền hơn mức cần thiết. Lựa chọn này đảm bảo nguyên tắc đặc quyền tối thiểu và phù hợp với chính sách che ở Chặng 2 (SDT dùng `token`). | Không sửa |
+| Y05 | CẤP · email **TOKEN**, dong_y_tiep_thi **TOKEN** (theo ma trận) | Đồng ý, vì hệ thống gửi email hộ nên Mai chỉ cần email ở mức TOKEN, không cần biết địa chỉ email thật của khách hàng. Tuy nhiên, do ma trận chỉ áp dụng một mức quyền cho cả lớp MAT, cờ dong_y_tiep_thi cũng bị token hóa, khiến Mai không thể trực tiếp xác định khách nào đã đồng ý. Đây là hạn chế của ma trận khi không hỗ trợ phân quyền theo dòng (Row-Level Security). Vì vậy, hệ thống gửi email phải kiểm tra cờ đồng ý gốc và chỉ gửi cho những khách hàng đã đồng ý tiếp thị. | Không sửa |
+| Y06 | CẤP · diem_don_vi_do_kinh_do **TONG_HOP** (theo ma trận) | Đồng ý, vì Mai chỉ cần chọn khu vực để khuyến mãi. Nếu cấp TOKEN hoặc DAY_DU, Mai có thể theo dõi vị trí đón của từng khách và suy ra nơi ở hoặc nơi làm việc của họ. Đây là dữ liệu cá nhân nhạy cảm, nên chỉ cấp mức TONG_HOP để đảm bảo nguyên tắc đặc quyền tối thiểu. Nhóm ghi câu hỏi gửi Pháp chế: Khách đồng ý nhận tiếp thị có được coi là đã đồng ý cho sử dụng dữ liệu vị trí để nhắm mục tiêu quảng cáo không? | Không sửa |
+| Y07 | CẤP · anh_cccd **DAY_DU**, so_cccd **DAY_DU** (theo ma trận) | Đồng ý, vì để duyệt hồ sơ, Sơn phải đối chiếu giấy tờ thật nên DAY_DU là mức tối thiểu. Vì đây là quyền mạnh nhất trên lớp HAN_CHE, nhóm khóa chặt bằng điều kiện co_ticket;trong_ca và chỉ cho mục đích duyet_ho_so_tai_xe. | Không sửa |
+| Y08 | TỪ CHỐI · khai_bao_suc_khoe **KHONG**: thiếu điều kiện: co_ticket, trong_ca | Đồng ý từ chối, vì Sơn đang ngoài ca và không có ticket. Ngoài ra, kể cả khi có ticket và trong ca, mục đích xep_ca_tai_xe cũng không được phép, vì xếp ca chỉ cần biết tài xế có đủ điều kiện chạy ca hay không, không cần biết chi tiết bệnh lý hoặc thông tin sức khỏe của tài xế. | Không sửa |
+| Y09 | TỪ CHỐI · noi_dung_chat **KHONG**: thiếu điều kiện: trong_ca | Đồng ý từ chối. Lan có ticket và mục đích hợp lệ, nhưng đang ngoài ca. Nội dung chat thuộc lớp HAN_CHE, nên điều kiện phải chặt ít nhất bằng lớp MAT, và ngoài ca không có lý do nghiệp vụ để truy cập. Khiếu nại ngoài giờ nên được chuyển cho tổng đài viên đang trong ca làm việc. | Không sửa |
+| Y10 | CẤP · doanh_thu_theo_kenh_tuan **TONG_HOP** (theo ma trận) | Đồng ý, vì báo cáo doanh thu theo kênh đã được tổng hợp theo kênh và tuần, không chứa thông tin có thể xác định danh tính cá nhân. Với dữ liệu này, TONG_HOP và DAY_DU cho ra kết quả tương đương nếu giữ nguyên mức tổng hợp, nên nhóm chọn mức thấp hơn để đảm bảo nguyên tắc đặc quyền tối thiểu. Mục đích được giới hạn ở phan_tich_kenh và điều kiện trong_ca. | Không sửa |
 
-- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: …
+- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: Sơn không được đồng thời tạo hồ sơ tài xế và tự duyệt hồ sơ đó, vì nếu vậy Sơn có thể tạo hồ sơ giả hoặc bỏ qua sai sót mà không có người kiểm tra độc lập. Vì vậy, nhiệm vụ tạo hồ sơ và duyệt hồ sơ phải do hai người khác nhau đảm nhận.
 
 ## Chặng 4 · Lịch lưu giữ
 
