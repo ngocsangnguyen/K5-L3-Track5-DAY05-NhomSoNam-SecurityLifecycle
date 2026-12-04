@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm …
+# Charter quản trị dữ liệu CaseCo · v0 · NhomSoNam
 
 > Charter này lớn dần qua 13 ngày. **Checkpoint 1 (Ngày 5)** chấm bốn mục: Vai trò (RACI Ngày 2), Glossary & catalog (Ngày 3), Lineage và chất lượng dữ liệu (Ngày 4), Phân loại, truy cập và vòng đời (Ngày 5). Chép ba mục đầu từ fork của các ngày trước. Các mục khác để nguyên dòng "Điền ở Ngày …".
 
@@ -55,19 +55,23 @@ Nguồn: [Charter Ngày 4](https://github.com/iat-123/K5-L3-Track5-DAY04-2A20260
 
 ## Phân loại, truy cập và vòng đời
 
-Điền ở Ngày 5.
-
-> Thay dòng "Điền ở Ngày 5." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): <...>
-> - Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): <...>
-> - Ai duyệt phân loại một trường mới, và trong bao lâu: <...>
-> - Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: <link ngay-05/ma-tran-truy-cap.csv>
-> - Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: <...>
-> - Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
-> - Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
-> - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: <link ngay-05/lich-luu-giu.csv>
-> - Một câu hỏi về căn cứ pháp lý đã gửi Pháp chế và đang chờ trả lời: <...>
+- Bốn lớp dữ liệu và quy tắc xử lý tối thiểu (lưu, truyền, chia sẻ, dán vào công cụ AI), theo [bảng phân loại](../../ngay-05/phan-loai-truong.csv):
+  - CONG_KHAI: Được lưu, truyền, chia sẻ và dán vào AI tự do.
+  - NOI_BO: Lưu trên hệ thống nội bộ, truyền qua kênh bảo mật, chỉ chia sẻ nội bộ, chỉ sử dụng AI được công ty phê duyệt.
+  - MAT: Lưu và truyền có mã hóa, chỉ chia sẻ cho người được cấp quyền, không dán dữ liệu gốc vào AI, không dán bản đã che hoặc token hóa vào AI công cộng.
+  - HAN_CHE: Lưu và truyền có mã hóa, kiểm soát truy cập nghiêm ngặt, chia sẻ phải được phê duyệt, không dán dữ liệu gốc vào AI, không dán bản đã che hoặc token hóa vào AI công cộng.
+- Cách lớp nội bộ khớp với phân loại pháp lý: Dữ liệu cá nhân cơ bản thường xếp lớp MAT, nhạy cảm xếp lớp HAN_CHE. Ngoại lệ: `so_cccd` là dữ liệu cơ bản nhưng xếp HAN_CHE; `gia_cuoc_vnd` là dữ liệu cơ bản nhưng xếp NOI_BO. Dữ liệu quan trọng, cốt lõi: đánh giá theo tiêu chí pháp luật riêng, không mặc định đồng nhất với dữ liệu cá nhân nhạy cảm; đề xuất bảo vệ ở lớp HAN_CHE.
+- Duyệt phân loại một trường mới: Owner nghiệp vụ duyệt, trong 5 ngày làm việc.
+- Mô hình truy cập: RBAC kết hợp ABAC, theo [ma trận truy cập](../../ngay-05/ma-tran-truy-cap.csv). Ví dụ điều kiện ABAC: tổng đài viên chỉ được xem dữ liệu Mật ở dạng CHE khi có ticket (`co_ticket`) và đang trong ca làm việc (`trong_ca`).
+- Duyệt cấp quyền vào dữ liệu Hạn chế: Owner nghiệp vụ duyệt, sau khi lấy ý kiến Trưởng ban Pháp chế; rà quyền mỗi 3 tháng.
+- Kỹ thuật bảo vệ cho từng lớp (khi lưu / khi hiển thị / khi đưa sang phân tích):
+  - CONG_KHAI: Lưu thông thường / hiển thị đầy đủ / phân tích trực tiếp.
+  - NOI_BO: Mã hóa / hiển thị theo quyền / tổng hợp.
+  - MAT: Mã hóa / che dữ liệu theo quyền / token hóa hoặc tổng hợp.
+  - HAN_CHE: Mã hóa và kiểm soát truy cập nghiêm ngặt / che hoặc hiển thị theo quyền được duyệt / token hóa hoặc tổng hợp.
+- Khóa token và khóa mã hóa: do bộ phận An toàn thông tin giữ, ở hệ thống quản lý khóa bảo mật (KMS), tách khỏi dữ liệu và mã nguồn.
+- Lưu giữ và tiêu hủy theo [lịch lưu giữ](../../ngay-05/lich-luu-giu.csv): Owner nghiệp vụ ký lệnh xóa; bằng chứng lưu ở kho nhật ký kiểm toán có kiểm soát truy cập; Trưởng ban Pháp chế đặt hoặc gỡ lệnh giữ.
+- Câu hỏi đang chờ Pháp chế: Có thể xóa ảnh CCCD tài xế ngay sau khi hoàn tất xác minh danh tính hay không?
 
 ## Bảo vệ dữ liệu cá nhân
 

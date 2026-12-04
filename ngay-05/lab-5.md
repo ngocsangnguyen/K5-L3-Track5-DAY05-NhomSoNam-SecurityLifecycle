@@ -1,4 +1,4 @@
-# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm …
+# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · NhomSoNam
 
 > Điền trong giờ. Mỗi ô "…" phải được thay bằng nội dung thật trước khi chạy `python3 -m labkit`.
 > Ghi đúng kết quả máy in ra; không chạy lại cho tới khi đẹp.
@@ -26,11 +26,11 @@
 
 EMAIL, BIEN_SO và DIA_CHI cũng dùng `thay:<NHÃN>`, cùng lý do: người phân tích không cần giá trị và cũng không cần nối theo các trường này.
 
-Kết quả chạy `python scripts/quet_pii.py --tap kiem --che` (khóa đặt qua biến môi trường, không ghi vào repo): 180 tin, 217 phát hiện, ngưỡng 0.5. Rà 10 dòng đầu của `ket-qua/chat_kiem_da_che.csv` (K001–K010): không còn sót. Mã chuyến, số tiền, hotline, mã giao dịch và số đơn khiếu nại vẫn giữ nguyên. Rà toàn bộ tệp thì thấy một lỗ hổng: họ tên sau mẫu "tôi là …, số điện thoại …" chưa được che, ví dụ K016, K045, K072 và 8 dòng cùng mẫu khác. Tập dev không có mẫu "tôi là", nên bộ HO_TEN không bắt được. Nhóm không chỉnh theo tập kiểm. Điểm này được ghi lại để bổ sung ví dụ dev rồi sửa bộ nhận diện. Đến lúc đó, bản đã che **chưa** coi là sạch hoàn toàn.
+Kết quả chạy `python scripts/quet_pii.py --tap kiem --che` (khóa đặt qua biến môi trường, không ghi vào repo): 180 tin, 217 phát hiện, ngưỡng 0.5. Rà 10 dòng đầu của `ket-qua/chat_kiem_da_che.csv` (K001–K010): không còn sót. Mã chuyến, số tiền, hotline, mã giao dịch và số đơn khiếu nại vẫn giữ nguyên. Rà toàn bộ tệp thì thấy một lỗ hổng: họ tên sau mẫu "tôi là [tên], số điện thoại [số]" chưa được che, ví dụ K016, K045, K072 và 8 dòng cùng mẫu khác. Tập dev không có mẫu "tôi là", nên bộ HO_TEN không bắt được. Nhóm không chỉnh theo tập kiểm. Điểm này được ghi lại để bổ sung ví dụ dev rồi sửa bộ nhận diện. Đến lúc đó, bản đã che **chưa** coi là sạch hoàn toàn.
 
 - Nhà khoa học dữ liệu cần nối chat với chuyến theo khách mà không thấy số điện thoại. Toán tử nào làm được, và vì sao `thay` không làm được: Dùng `token`. Token là HMAC-SHA256 tất định của số đã chuẩn hóa, nên cùng một số luôn ra cùng một token, ở chat cũng như ở bảng chuyến nếu bảng đó token hóa bằng cùng khóa. Nhờ vậy hai nguồn nối được với nhau. `thay` biến mọi số thành cùng một nhãn `<SDT>`, nên không còn phân biệt được khách nào với khách nào và không nối được. Đổi lại, token tất định cũng cho phép nối mọi tập dùng chung khóa. Vì thế dữ liệu token hóa vẫn là dữ liệu cá nhân đã giả danh, và chỉ trường thật sự cần nối mới dùng token.
 - Ai giữ khóa `CASECO_KHOA_TOKEN` (không phải người nhận dữ liệu), và nhân viên tổng đài được thấy số thật trong trường hợp nào: Khóa nằm trong kho bí mật do custodian quản lý (Data Engineering hoặc Platform/IT Security). Custodian chỉ giữ khóa và chạy tác vụ token hóa. Nhà khoa học dữ liệu, người nhận bản token, không được giữ khóa, để không tự dò ngược hay tự tạo token cho số bất kỳ. Tổng đài viên mặc định làm việc trên bản che. Họ chỉ thấy số thật khi khách mở yêu cầu hỗ trợ (có ticket), trong ca trực, và chỉ cho đúng khách của ticket đó, ví dụ để gọi lại.
-- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: Không. Bản đã che vẫn chứa token SDT, tức dữ liệu cá nhân đã giả danh, liên kết lại được với người thật khi có khóa hoặc bảng khác. Nó còn sót họ tên ở mẫu "tôi là …". Vì vậy bản này vẫn ở lớp MAT, không phải CONG_KHAI, và chỉ được dùng trong môi trường nội bộ của nhóm phân tích. Muốn dùng với AI công cộng thì phải có bản xuất khác: SDT dùng `thay`, đã rà sạch tên, và được xếp lại lớp.
+- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: Không. Bản đã che vẫn chứa token SDT, tức dữ liệu cá nhân đã giả danh, liên kết lại được với người thật khi có khóa hoặc bảng khác. Nó còn sót họ tên ở mẫu "tôi là [tên]". Vì vậy bản này vẫn ở lớp MAT, không phải CONG_KHAI, và chỉ được dùng trong môi trường nội bộ của nhóm phân tích. Muốn dùng với AI công cộng thì phải có bản xuất khác: SDT dùng `thay`, đã rà sạch tên, và được xếp lại lớp.
 
 ## Chặng 3 · Ma trận truy cập trên 10 yêu cầu
 
@@ -53,14 +53,15 @@ Kết quả chạy `python scripts/quet_pii.py --tap kiem --che` (khóa đặt q
 
 | Việc | Tổng số dòng (từ `kiem_luu_giu.py`) |
 |---|---:|
-| XOA | … |
-| AN_DANH | … |
-| LUU_TRU_LANH | … |
-| GIỮ PHÁP LÝ | … |
+| XOA | 24.119.000 |
+| AN_DANH | 202.398.000 |
+| LUU_TRU_LANH | 0 |
+| GIỮ PHÁP LÝ | 1.989.000 |
 
-- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT: …
-- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: …
-- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: …
-- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: …
+- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT: chuyen_di: Nghị định 158/2024/NĐ-CP (Điều 18 khoản 2 điểm c), tối thiểu 36 tháng. du_lieu_gsht: Thông tư 71/2024/TT-BCA, Điều 11 khoản 5, tối thiểu 12 tháng. hinh_anh_lai_xe: Thông tư 71/2024/TT-BCA, Điều 11 khoản 5, tối thiểu 3 tháng. diem_gps_tho không theo sàn GSHT vì dữ liệu này đến từ ứng dụng tài xế, còn quy định áp dụng cho dữ liệu từ thiết bị giám sát hành trình (GSHT). Nhóm giữ 3 tháng để đối soát lộ trình và xử lý sự cố.
+- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: Nhóm chưa chắc về thời hạn lưu giữ ảnh CCCD tài xế vì đây là dữ liệu cá nhân nhạy cảm và mục đích xác minh danh tính có thể đã hoàn thành trước thời hạn đề xuất 6 tháng. Câu hỏi gửi Pháp chế: "Có thể xóa ảnh CCCD tài xế ngay sau khi hoàn tất xác minh danh tính hay không?"
+- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: Không được xóa vì dữ liệu **chat hỗ trợ, ghi âm tổng đài và dữ liệu GSHT năm 2022** đang cần cho **vụ kiện khách hàng về tai nạn tháng 8/2022 đang xét xử**; nếu xóa thì **sẽ làm mất chứng cứ phục vụ xét xử và có nguy cơ vi phạm nghĩa vụ pháp lý**. Người được gỡ lệnh là **Trưởng ban Pháp chế (do nhóm đề xuất)**, khi **vụ kiện đã kết thúc và không còn nghĩa vụ lưu giữ chứng cứ**.
+- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: Owner nghiệp vụ ký lệnh xóa, nhân viên IT được phân quyền chạy lệnh. Bằng chứng gồm mã lệnh xóa, tên tập dữ liệu, số lượng bản ghi đã xóa, thời gian thực hiện, người phê duyệt, người thực hiện và kết quả xóa; lưu ở kho nhật ký kiểm toán có kiểm soát truy cập. Người ký và người chạy phải là hai người khác nhau để đảm bảo phân tách trách nhiệm. Bằng chứng không được chứa lại nội dung dữ liệu cá nhân đã xóa. Đây là quy trình nhóm đề xuất.
+- Căn cứ được AI hỗ trợ gợi ý và rà soát: Nghị định 174/2016/NĐ-CP về lưu giữ chứng từ kế toán, Nghị định 158/2024/NĐ-CP về hợp đồng vận tải điện tử, Thông tư 71/2024/TT-BCA về dữ liệu GSHT và hình ảnh người lái xe, Nghị định 333/2026/NĐ-CP về lưu nhật ký hệ thống (thay Nghị định 53/2022/NĐ-CP ở bản nháp). Các căn cứ này vẫn cần được đối chiếu với văn bản gốc và xác nhận bởi Pháp chế.
 
-**Kết luận:** …
+**Kết luận:** Ai được xem: người có quyền theo ma trận truy cập. Ở dạng nào: tổng hợp, token, che hoặc đầy đủ tùy quyền hạn và mục đích nghiệp vụ. Trong bao lâu: theo lịch lưu giữ đã xây dựng, ngoại trừ dữ liệu đang chịu lệnh giữ pháp lý. Điểm còn yếu: một số căn cứ pháp luật và thời hạn lưu giữ đề xuất chưa được Pháp chế xác nhận.

@@ -62,3 +62,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - Việc đã làm: Phụ trách Lab 5 Chặng 3 · Truy cập. Điền đủ 16 ô (4 vai trò × 4 lớp) trong `ngay-05/ma-tran-truy-cap.csv`, chạy `scripts/kiem_truy_cap.py` trên 10 yêu cầu (6 CẤP, 1 CẤP MỘT PHẦN, 3 TỪ CHỐI) và ghi lý do từng quyết định cùng ví dụ tách nhiệm vụ vào Chặng 3 của `ngay-05/lab-5.md`. Đối chiếu ma trận với chính sách che ở Chặng 2 (SDT dùng `token`). Ghép mục Lineage và chất lượng dữ liệu từ Charter Ngày 4 vào Charter.
 - Điều học được: Trước đây tôi nghĩ chỉ cần phân quyền theo vai trò (RBAC) là đủ. Qua bài lab, tôi nhận ra cần kết hợp thêm các thuộc tính như mục đích truy cập và ca làm việc (ABAC) để đảm bảo nguyên tắc đặc quyền tối thiểu. Ví dụ, Y03 và Y04 cùng sử dụng một ô trong ma trận nhưng cần hai mức quyền khác nhau. Nhóm chọn từ chối truy cập GPS của Y03 thay vì cấp dư quyền TOKEN và đề xuất sử dụng dữ liệu tổng hợp thay thế. Qua đó, tôi hiểu rằng phân quyền không chỉ dựa vào vai trò của người dùng mà còn phải dựa vào nhu cầu thực tế của từng công việc.
+
+### @doanlong9304
+
+- Việc đã làm: Tự đọc tài liệu, xác định thời hạn lưu giữ, xây dựng chính sách bảo vệ dữ liệu và đối chiếu owner giữa các ngày. Sử dụng AI để hỗ trợ gợi ý, tra cứu căn cứ pháp luật và rà soát nội dung.
+- Điều học được: Hiểu cách phân loại dữ liệu theo mức độ bảo mật, áp dụng RBAC kết hợp ABAC, xác định trách nhiệm của owner và xây dựng lịch lưu giữ phù hợp với mục đích nghiệp vụ và quy định pháp luật. Đồng thời, nhận thức được sự cần thiết của việc kiểm chứng thông tin do AI cung cấp trước khi áp dụng.
