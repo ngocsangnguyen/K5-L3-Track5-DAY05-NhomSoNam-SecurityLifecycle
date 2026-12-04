@@ -15,20 +15,6 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 | 3 | iat-123 |Trần Văn Tài |2A202603506 | Lập ma trận truy cập, xét 10 yêu cầu. Ghép phần chất lượng và lineage vào Charter. |
 | 4 | doanlong9304 |Đoàn Gia Long |2A202603443 | Hoàn thiện lịch lưu giữ, kết luận Lab 5 và chốt Checkpoint 1. |
 
-## Thứ tự bàn giao
-
-Các lượt theo thứ tự tên GitHub trong bảng thành viên. Mỗi người bắt đầu chặng Lab 5 khi người trước đã bàn giao. Các lệnh chạy từ thư mục gốc bằng PowerShell.
-
-| Lượt | Việc cần làm | Xong lượt khi |
-|---|---|---|
-| **1 · ngocsangnguyen · Chuẩn bị và Chặng 1 Nhận diện** | Đối chiếu 20 trường trong `ngay-05/phan-loai-truong.csv` với RACI và catalog Ngày 2–3, ghép hai mục tương ứng vào `capstone/van-hanh/charter-v0.md`. Chạy `python scripts/quet_pii.py` lấy mốc ban đầu. Hoàn thiện EMAIL, SDT, CCCD, BIEN_SO, STK, THE trong `ngay-05/nhan-dien.json`; chỉ chỉnh theo tập dev. Ghi precision, recall, F1 trước/sau, báo nhầm, bỏ sót và nguồn mẫu vào Chặng 1 của `ngay-05/lab-5.md`. | Bảng phân loại đủ 20 trường và bộ nhận diện chạy được trên dev. Giao **daothithuphuong-1801** `nhan-dien.json`, kết quả Chặng 1, bảng phân loại và các điểm còn cần kiểm chứng. |
-| **2 · daothithuphuong-1801 · Chặng 2 Che** | Xác định người nhận bản đã che theo tình huống trong handout, chọn toán tử cho từng loại trong `ngay-05/chinh-sach-che.json` và giải thích tại Chặng 2 của `ngay-05/lab-5.md`. Chạy `python scripts/quet_pii.py --tap kiem --che` sau khi nhận bộ nhận diện đã chốt. | Kiểm tra 10 dòng của `ket-qua/chat_kiem_da_che.csv`. Giao **iat-123** chính sách che, bản đã che và ghi chú về người nhận cùng dữ liệu còn có thể nhận diện. Giữ tệp phát hiện chứa giá trị gốc và khóa token ngoài phần bàn giao. |
-| **3 · iat-123 · Truy cập** | Dùng lớp của từng trường và thông tin người nhận từ lượt 2 để điền đủ 4 vai trò × 4 lớp trong `ngay-05/ma-tran-truy-cap.csv`. Chạy `python scripts/kiem_truy_cap.py`, ghi kết quả Y01–Y10, nhận xét và một ví dụ tách nhiệm vụ vào Chặng 3 của `ngay-05/lab-5.md`. Đối chiếu ma trận với chính sách che. Ghép mục lineage và chất lượng từ fork Ngày 4 vào Charter. | Giao **doanlong9304** ma trận đã kiểm và các điểm cần đối chiếu giữa quyền truy cập với bản đã che. Chặng 3 có đủ 10 quyết định, kể cả lý do và kết quả chạy lại nếu nhóm sửa ma trận. |
-| **4 · doanlong9304 · Lưu giữ và Checkpoint 1** | Dựa vào `du-lieu/kho_luu_tru.csv` và `du-lieu/giu_phap_ly.csv` để hoàn thiện lịch cho 10 tập trong `ngay-05/lich-luu-giu.csv`. Chạy `python scripts/kiem_luu_giu.py`, ghi tổng số dòng theo việc, trả lời bốn câu Chặng 4 và viết kết luận. Dùng đầu ra ba lượt trước để viết chín ý Ngày 5 trong Charter, liên kết bảng phân loại, ma trận và lịch lưu giữ. | Điền sáu dòng bằng chứng trong `capstone/checkpoint-1.md`, soát owner của ba CDE, ghi điểm yếu nhất và cách sửa. Chạy lần lượt `python -m labkit` và `python -m labkit --checkpoint-1`. **Bàn giao cho cả nhóm** khi cả hai báo sẵn sàng và nội dung đã đối chiếu với `RUBRIC.md`. |
-
-iat-123 lưu ý rằng script thực tế có xét `muc_dich_duoc_phep` khi ô này có giá trị. Dùng đúng tên mục đích trong tệp yêu cầu để kết quả chạy phản ánh quyết định của nhóm.
-
-Trong giờ, cả nhóm đổi vai theo bảng bên dưới và làm sáu tình huống bảo vệ ở Chu trình 3. Cuối buổi, người 4 điều phối phần chấm chéo theo Handout 14. Mỗi thành viên tự ghi mục INDIVIDUAL, làm phiếu ra lớp và viết bài tối đa 400 chữ trước Ngày 6 theo Handout 15.
 
 ## Vai trong ba chu trình và Lab 5
 
@@ -41,7 +27,6 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Ngư
 | Chu trình 3 · bảo vệ và vòng đời | iat-123 | doanlong9304 | ngocsangnguyen |
 | Lab 5 | doanlong9304 | ngocsangnguyen | daothithuphuong-1801 |
 
-Người không có tên trong một hàng phụ trách soát chéo kết quả của phần đó. Qua bốn hàng, mỗi thành viên giữ mỗi vai một lần. Người phụ trách từng chặng Lab 5 theo bảng bàn giao ở trên điều phối và chịu trách nhiệm về đầu ra của chặng, dù vai gõ, đọc hoặc chạy trong giờ được luân phiên.
 
 ## INDIVIDUAL
 
