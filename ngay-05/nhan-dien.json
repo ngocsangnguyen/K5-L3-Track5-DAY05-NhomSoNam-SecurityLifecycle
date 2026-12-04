@@ -4,16 +4,123 @@
   "nhan_dien": [
     {
       "loai": "EMAIL",
-      "mau": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"],
+      "mau": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+      ],
       "diem": 0.9,
       "ngu_canh": [],
       "loai_tru": []
     },
     {
       "loai": "SDT",
-      "mau": ["\\b0\\d{9}\\b"],
-      "diem": 0.6,
-      "ngu_canh": ["số điện thoại", "sđt", "gọi", "liên hệ"],
+      "mau": [
+        "(?<!\\d)(?:0[35789]\\d{2}[ .]?\\d{3}[ .]?\\d{3}|\\+84[ .]?[35789]\\d[ .]?\\d{3}[ .]?\\d{4})(?!\\d)"
+      ],
+      "diem": 0.8,
+      "ngu_canh": [
+        "số điện thoại",
+        "sđt",
+        "gọi",
+        "liên hệ"
+      ],
+      "loai_tru": [
+        "hotline",
+        "tổng đài"
+      ]
+    },
+    {
+      "loai": "CCCD",
+      "mau": [
+        "(?<!\\d)\\d{12}(?!\\d)"
+      ],
+      "diem": 0.3,
+      "ngu_canh": [
+        "cccd",
+        "căn cước",
+        "số định danh"
+      ],
+      "them_khi_co_ngu_canh": 0.55,
+      "loai_tru": [
+        "khiếu nại",
+        "mã giao dịch"
+      ],
+      "kiem_tra": "ma_tinh_cccd"
+    },
+    {
+      "loai": "BIEN_SO",
+      "mau": [
+        "(?<![A-Za-z0-9])\\d{2}[A-Z]\\d?-\\d{3}\\.\\d{2}(?!\\d)"
+      ],
+      "diem": 0.9,
+      "ngu_canh": [
+        "biển số",
+        "xe"
+      ],
+      "loai_tru": []
+    },
+    {
+      "loai": "STK",
+      "mau": [
+        "(?<!\\d)\\d{9,14}(?!\\d)"
+      ],
+      "diem": 0.15,
+      "ngu_canh": [
+        "stk",
+        "tài khoản ngân hàng",
+        "số tài khoản"
+      ],
+      "them_khi_co_ngu_canh": 0.55,
+      "loai_tru": [
+        "khiếu nại",
+        "mã giao dịch"
+      ],
+      "kiem_tra": ""
+    },
+    {
+      "loai": "THE",
+      "mau": [
+        "(?<!\\d)(?:\\d[ -]?){15}\\d(?!\\d)"
+      ],
+      "diem": 0.4,
+      "ngu_canh": [
+        "thẻ",
+        "số thẻ",
+        "thanh toán"
+      ],
+      "them_khi_co_ngu_canh": 0.4,
+      "loai_tru": [
+        "mã giao dịch"
+      ],
+      "kiem_tra": "luhn"
+    },
+    {
+      "loai": "HO_TEN",
+      "mau": [
+        "(?<!\\w)(?!Khách\\b|Anh\\b|Chị\\b|Ông\\b|Bà\\b|Cô\\b)[A-ZÀÁẢÃẠÂẤẦẨẪẬĂẮẰẲẴẶĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ][a-zà-ỹ]+(?: [A-ZÀÁẢÃẠÂẤẦẨẪẬĂẮẰẲẴẶĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ][a-zà-ỹ]+){2,3}(?!\\w)"
+      ],
+      "diem": 0.2,
+      "ngu_canh": [
+        "khách",
+        "anh",
+        "chị",
+        "tài xế",
+        "tên trên thẻ",
+        "chủ tài khoản"
+      ],
+      "them_khi_co_ngu_canh": 0.55,
+      "loai_tru": []
+    },
+    {
+      "loai": "DIA_CHI",
+      "mau": [
+        "\\bsố \\d+(?: ngõ \\d+)? [A-ZÀÁẢÃẠÂẤẦẨẪẬĂẮẰẲẴẶĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ][a-zà-ỹ]+(?: [A-ZÀÁẢÃẠÂẤẦẨẪẬĂẮẰẲẴẶĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ][a-zà-ỹ]+){1,4}(?!\\w)"
+      ],
+      "diem": 0.85,
+      "ngu_canh": [
+        "đón",
+        "giao hàng",
+        "địa chỉ"
+      ],
       "loai_tru": []
     }
   ]
